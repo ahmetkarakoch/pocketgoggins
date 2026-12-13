@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Pocket Goggins</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Pocket Goggins</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.pocketgoggins.app.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pocketgoggins</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_pocketgoggins._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Capture Vision Proof-of-Work photos to unlock Doghouse Mode and drop AI Mood.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Discover and connect to a Mac Sync Hub or Home Server over Wi-Fi or Tailscale.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Select a Proof-of-Work photo to verify your work with Gemini Vision.</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

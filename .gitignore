@@ -1,0 +1,31 @@
+# Secrets & local configs
+.env
+*.env
+!*.env.example
+*.pem
+id_ed25519*
+*.key
+
+# Runtime data & backups
+brain/data/
+brain/ssh/
+*.bak
+*.log
+*.sqlite*
+
+# Keep personal third-party portrait assets out of GitHub (builds fall back to Shared/Assets.default)
+app/Shared/Assets.xcassets/
+
+# Xcode / Swift build artifacts
+.DS_Store
+DerivedData/
+build/
+*.xcodeproj
+*.ipa
+*.deb
+*.dylib
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+Packages/

@@ -1,0 +1,16 @@
+services:
+  brain:
+    build: .
+    container_name: pocket-goggins-brain
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ssh:/app/ssh:ro
+      # Optional: mount your Anki profile/sync user folder read-only for card telemetry
+      # macOS Anki default: ~/Library/Application Support/Anki2/<YourProfile>:/app/anki:ro
+      # Self-hosted Anki sync server: ~/anki-server/anki_data/<user>:/app/anki:ro
+      # - /path/to/your/anki_folder:/app/anki:ro

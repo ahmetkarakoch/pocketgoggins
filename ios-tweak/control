@@ -1,0 +1,9 @@
+Package: com.jealousai.springboardsnitch
+Name: Pocket Goggins Snitch
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Description: Zero-battery SpringBoard distraction watcher for Pocket Goggins (replaces Apple Shortcuts).
+Maintainer: Pocket Goggins
+Author: Pocket Goggins
+Section: Tweaks
+Depends: firmware (>= 16.0)
