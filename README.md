@@ -6,6 +6,24 @@ A zero-server-capable, cross-device accountability coach built in SwiftUI (iOS +
 
 ---
 
+## Download & Install (No Coding or Xcode Needed)
+
+The files inside the `app/` folder are the **raw Swift source code** (for developers). **To actually install the app on your iPhone or Mac, go to the Releases page:**
+
+👉 **[Download Pocket Goggins (Latest Release)](https://github.com/ahmetkarakoch/pocketgoggins/releases/latest)**
+
+### iPhone / iPad (`PocketGoggins.ipa`)
+Because this is a free `$0` open-source app (not on Apple's paid App Store), install the `.ipa` file using any standard iOS sideloader:
+* **TrollStore (iOS 14.0–16.6.1 / 17.0):** Download `PocketGoggins.ipa` → share/open in TrollStore → **Install**. (Permanent, no 7-day resigning needed.)
+* **Regular non-jailbroken iPhone (iOS 16+):** Download `PocketGoggins.ipa` and install for free using **AltStore**, **SideStore**, or **Sideloadly** with your normal Apple ID.
+
+### Mac (`PocketGoggins-Mac.zip`)
+1. Download `PocketGoggins-Mac.zip` from **[Releases](https://github.com/ahmetkarakoch/pocketgoggins/releases/latest)** and double-click to unzip.
+2. Drag **Pocket Goggins.app** into your **Applications** folder.
+3. Open **Pocket Goggins**. *(If macOS warns that the app is from an unidentified developer on first launch, open **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr "/Applications/Pocket Goggins.app"` in Terminal.)*
+
+---
+
 ## Features
 
 1. **Built-in 6-Step Setup Wizard & AI Routine Builder**
