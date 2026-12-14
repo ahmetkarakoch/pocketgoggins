@@ -22,7 +22,8 @@ SMART_CHAIN = [
 ]
 VISION_PRIMARY = "gemini-4-hydrogen"
 VISION_FALLBACK = "gemini-3.8-flash"
-VISION_RETRY_DELAYS = (2, 4)  # Quick retries on 503 before falling back
+VISION_FALLBACK_CHAIN = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+VISION_RETRY_DELAYS = (1,)  # Quick retry before falling back so uploads don't stall
 
 # Hardcoded iPhone kill allowlist (AI never gets raw shell access)
 IPHONE_KILL_ALLOWLIST = {
@@ -39,7 +40,7 @@ IPHONE_KILL_ALLOWLIST = {
 
 # --- Tuning ---
 GEMINI_TIMEOUT_SECS = 8
-VISION_TIMEOUT_SECS = 20
+VISION_TIMEOUT_SECS = 12
 NAG_INTERVAL_SECONDS = 60
 KILL_AFTER_NAGS = 1
 DOGHOUSE_KILL_DELAY_SECS = 8

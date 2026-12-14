@@ -24,6 +24,7 @@ from config import (
     SMART_CHAIN,
     TTS_VOICE,
     VISION_FALLBACK,
+    VISION_FALLBACK_CHAIN,
     VISION_PRIMARY,
     VISION_RETRY_DELAYS,
     VISION_TIMEOUT_SECS,
@@ -287,7 +288,7 @@ async def process_natural_chat(user_text: str, snap: dict, brain_lock: asyncio.L
                         temperature=0.85,
                     ),
                 ),
-                timeout=max(GEMINI_TIMEOUT_SECS, 12),
+                timeout=max(GEMINI_TIMEOUT_SECS, 10),
             )
             parsed = ChatTurnResult.model_validate_json(response.text)
             if parsed.reply.strip():
@@ -402,7 +403,7 @@ async def judge_vision_proof(raw_bytes: bytes, caption: str, snap: dict) -> tupl
                 print(f"[VISION OK] {VISION_PRIMARY} (attempt {idx + 1})", flush=True)
                 return verdict, VISION_PRIMARY
             except Exception as e:
-                err_str = str(e)
+                err_str = str(e) or type(e).__name__
                 print(f"[VISION ERR] {VISION_PRIMARY} attempt {idx + 1}: {err_str[:160]}", flush=True)
                 if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
                     model_cooldowns[VISION_PRIMARY] = time.time() + QUOTA_COOLDOWN_SECS
@@ -410,23 +411,29 @@ async def judge_vision_proof(raw_bytes: bytes, caption: str, snap: dict) -> tupl
                 if idx < len(VISION_RETRY_DELAYS):
                     await asyncio.sleep(VISION_RETRY_DELAYS[idx])
 
-    # Fallback strictly on persistent 503/cooldown/failure
-    used_model = VISION_FALLBACK
-    try:
-        verdict = await _call_vision(VISION_FALLBACK)
-        print(f"[VISION OK] {VISION_FALLBACK} (503/cooldown fallback)", flush=True)
-        return verdict, used_model
-    except Exception as e:
-        print(f"[VISION FALLBACK ERR] {VISION_FALLBACK}: {str(e)[:160]}", flush=True)
-        return (
-            VisionVerdict(
-                approved=False,
-                mood_drop=0,
-                activity_summary="Vision API temporarily unreachable",
-                reply="My Vision servers are acting up right now—resend that photo in a minute.",
-            ),
-            "unavailable",
-        )
+    # Fallback chain (e.g., gemini-3.8-flash -> gemini-3.5-flash-lite)
+    for fallback_model in VISION_FALLBACK_CHAIN:
+        if now < model_cooldowns.get(fallback_model, 0):
+            continue
+        try:
+            verdict = await _call_vision(fallback_model)
+            print(f"[VISION OK] {fallback_model} (fallback)", flush=True)
+            return verdict, fallback_model
+        except Exception as e:
+            err_str = str(e) or type(e).__name__
+            print(f"[VISION FALLBACK ERR] {fallback_model}: {err_str[:160]}", flush=True)
+            if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                model_cooldowns[fallback_model] = time.time() + QUOTA_COOLDOWN_SECS
+
+    return (
+        VisionVerdict(
+            approved=False,
+            mood_drop=0,
+            activity_summary="Vision API temporarily unreachable",
+            reply="My Vision servers are acting up right now—resend that photo in a minute.",
+        ),
+        "unavailable",
+    )
 
 
 def should_send_voice(mood: int, event_kind: str, voice_enabled: bool) -> bool:

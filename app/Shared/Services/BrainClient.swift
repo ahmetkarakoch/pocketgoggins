@@ -150,8 +150,8 @@ final class BrainStore: ObservableObject {
         }
 
         let config = URLSessionConfiguration.default
-        config.timeoutIntervalForRequest = 20
-        config.timeoutIntervalForResource = 35
+        config.timeoutIntervalForRequest = 65
+        config.timeoutIntervalForResource = 90
         self.session = URLSession(configuration: config)
 
         if backendMode == .standalone {
@@ -209,8 +209,9 @@ final class BrainStore: ObservableObject {
 
         // Remote Hub (.localHub) or Docker Power Server (.homeServer)
         do {
-            let url = try makeURL("/api/dashboard")
-            let (data, resp) = try await session.data(from: url)
+            var req = URLRequest(url: try makeURL("/api/dashboard"))
+            req.timeoutInterval = 12
+            let (data, resp) = try await session.data(for: req)
             guard let http = resp as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
                 throw URLError(.badServerResponse)
             }
@@ -582,6 +583,7 @@ final class BrainStore: ObservableObject {
         do {
             var req = URLRequest(url: try makeURL("/api/chat"))
             req.httpMethod = "POST"
+            req.timeoutInterval = 65
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try JSONSerialization.data(withJSONObject: ["text": trimmed])
             let (data, _) = try await session.data(for: req)
@@ -618,6 +620,7 @@ final class BrainStore: ObservableObject {
             let boundary = "Boundary-\(UUID().uuidString)"
             var req = URLRequest(url: try makeURL("/api/proof"))
             req.httpMethod = "POST"
+            req.timeoutInterval = 70
             req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
 
             var body = Data()
@@ -638,6 +641,15 @@ final class BrainStore: ObservableObject {
             await refresh(silent: true)
         } catch {
             self.lastError = "Proof upload failed: \(error.localizedDescription)"
+            self.lastProofResult = ProofResponse(
+                approved: false,
+                moodDrop: 0,
+                mood: dashboard?.mood ?? 15,
+                doghouse: dashboard?.doghouse ?? false,
+                modelUsed: "timeout",
+                summary: "Upload timed out",
+                reply: "Proof check timed out: \(error.localizedDescription). Try sending again."
+            )
         }
     }
 

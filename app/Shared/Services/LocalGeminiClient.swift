@@ -103,7 +103,7 @@ final class LocalGeminiClient {
     private let defaultSmartChain = [
         "gemini-4-hydrogen",
         "gemini-3.8-flash",
-        "gemini-2.5-pro",
+        "gemini-3.5-flash-lite",
         "gemini-2.5-flash",
     ]
 
@@ -116,8 +116,8 @@ final class LocalGeminiClient {
 
     init() {
         let cfg = URLSessionConfiguration.default
-        cfg.timeoutIntervalForRequest = 20
-        cfg.timeoutIntervalForResource = 30
+        cfg.timeoutIntervalForRequest = 30
+        cfg.timeoutIntervalForResource = 75
         self.session = URLSession(configuration: cfg)
     }
 
@@ -368,7 +368,7 @@ final class LocalGeminiClient {
         ]
 
         for model in activeChain(smart: true) {
-            if let raw = await callGenerateJSON(model: model, apiKey: key, systemPrompt: systemPrompt, contents: contents, schema: schema, temperature: 0.4, timeoutSecs: 22),
+            if let raw = await callGenerateJSON(model: model, apiKey: key, systemPrompt: systemPrompt, contents: contents, schema: schema, temperature: 0.4, timeoutSecs: 14),
                let data = raw.data(using: .utf8),
                let parsed = try? JSONDecoder().decode(VisionVerdictResult.self, from: data) {
                 return (parsed, model)
