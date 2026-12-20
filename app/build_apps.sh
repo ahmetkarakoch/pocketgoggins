@@ -19,18 +19,23 @@ fi
 echo "1) Generating PocketGoggins.xcodeproj..."
 xcodegen generate
 
-echo "2) Building macOS app (Pocket Goggins)..."
+echo "2) Building universal macOS app (Pocket Goggins: arm64 + x86_64)..."
 xcodebuild \
   -project PocketGoggins.xcodeproj \
   -scheme PocketGogginsMac \
   -configuration Release \
   -derivedDataPath build/DerivedData \
+  ARCHS="arm64 x86_64" \
+  ONLY_ACTIVE_ARCH=NO \
   CODE_SIGN_IDENTITY="-" \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGNING_ALLOWED=NO \
   build
 
 MAC_APP="build/DerivedData/Build/Products/Release/Pocket Goggins.app"
+xattr -cr "$MAC_APP"
+codesign --force --deep --sign - "$MAC_APP"
+codesign --verify --deep --strict --verbose=2 "$MAC_APP"
 echo "Built macOS app: $MAC_APP"
 
 echo "3) Building iOS app (Pocket Goggins)..."

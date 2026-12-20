@@ -17,10 +17,19 @@ Because this is a free `$0` open-source app (not on Apple's paid App Store), ins
 * **TrollStore (iOS 14.0–16.6.1 / 17.0):** Download `PocketGoggins.ipa` → share/open in TrollStore → **Install**. (Permanent, no 7-day resigning needed.)
 * **Regular non-jailbroken iPhone (iOS 16+):** Download `PocketGoggins.ipa` and install for free using **AltStore**, **SideStore**, or **Sideloadly** with your normal Apple ID.
 
-### Mac (`PocketGoggins-Mac.zip`)
-1. Download `PocketGoggins-Mac.zip` from **[Releases](https://github.com/ahmetkarakoch/pocketgoggins/releases/latest)** and double-click to unzip.
-2. Drag **Pocket Goggins.app** into your **Applications** folder.
-3. Open **Pocket Goggins**. *(If macOS warns that the app is from an unidentified developer on first launch, open **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr "/Applications/Pocket Goggins.app"` in Terminal.)*
+### Mac (`PocketGoggins-Mac.zip` — Universal Apple Silicon & Intel)
+
+**Easiest 1-line install (no Gatekeeper "damaged/broken" warning):**
+```bash
+curl -fsSL https://github.com/ahmetkarakoch/pocketgoggins/releases/latest/download/PocketGoggins-Mac.zip -o /tmp/PocketGoggins-Mac.zip && rm -rf "/Applications/Pocket Goggins.app" && ditto -x -k /tmp/PocketGoggins-Mac.zip /Applications && xattr -cr "/Applications/Pocket Goggins.app" && rm /tmp/PocketGoggins-Mac.zip && open "/Applications/Pocket Goggins.app"
+```
+
+**Or manual `.zip` download:**
+1. Download `PocketGoggins-Mac.zip` from **[Releases](https://github.com/ahmetkarakoch/pocketgoggins/releases/latest)**, double-click to unzip, and drag **Pocket Goggins.app** into **Applications**.
+2. Because the app isn't notarized with a paid \$99/yr Apple Developer ID, browsers tag downloaded `.zip` files with macOS quarantine (which can trigger *"Pocket Goggins is damaged and can't be opened"*). Run this once in Terminal before opening:
+   ```bash
+   xattr -cr "/Applications/Pocket Goggins.app"
+   ```
 
 ---
 
